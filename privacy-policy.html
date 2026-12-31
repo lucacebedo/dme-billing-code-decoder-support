@@ -81,7 +81,7 @@
     <article class="card">
       <span class="badge">100% Offline Chrome Extension</span>
       <h1>Privacy Policy — DME Billing Code Decoder</h1>
-      <div class="meta">Effective Date: December 7, 2026 &middot; Extension Version: 1.4.0</div>
+      <div class="meta">Effective Date: December 24, 2026 &middot; Extension Version: 1.5.0</div>
 
       <div class="callout">
         <strong>Short Version:</strong> DME Billing Code Decoder runs 100% locally inside your browser. It collects <strong>zero</strong> personal data, <strong>zero</strong> Protected Health Information (PHI), <strong>zero</strong> analytics, and makes <strong>zero</strong> external API or AI calls.
@@ -90,24 +90,25 @@
       <h2>1. Data Collection &amp; Transmission</h2>
       <p>DME Billing Code Decoder does <strong>not</strong> collect, store remotely, sell, share, or transmit any user data, browsing history, webpage content, or Protected Health Information (PHI).</p>
       <ul>
-        <li>All code lookups (HCPCS Level II, Billing Modifiers, CARC/RARC remittance summaries, and ICD-10-CM diagnoses) are executed strictly offline against static JSON dictionary files packaged inside the extension.</li>
+        <li>All code lookups (HCPCS Level II, CMS DMEPOS Fee Schedules, Same/Similar groups, Billing Modifiers, CARC/RARC remittance summaries, and ICD-10-CM diagnoses) are executed strictly offline against static JSON dictionary files packaged inside the extension.</li>
         <li>The extension contains no third-party analytics, tracking pixels, telemetry SDKs, crash reporters, remote scripts, or external API integrations.</li>
-        <li>No webpage text is ever sent off your device.</li>
+        <li>No webpage or PDF text is ever sent off your device.</li>
       </ul>
 
       <h2>2. Local Browser Storage</h2>
       <p>The extension uses Chrome's <code>chrome.storage.local</code> API solely on your device to save your personal configuration preferences:</p>
       <ul>
         <li>Your global Master ON / OFF state, Website Activation Mode (All Websites or Approved Only), Paused Websites list, and Approved Websites list</li>
-        <li>Feature toggles (HCPCS, Modifiers, CARC/RARC, ICD-10, Inline Highlighting, Hover Popup, Selection Popup)</li>
+        <li>Feature toggles (HCPCS, Modifiers, CARC/RARC, ICD-10, Inline Highlighting, Hover Popup, Selection Popup) and preferred CMS Fee Schedule pricing state (<code>US</code> National or a 2-letter US state/territory)</li>
         <li>UI appearance settings (Theme, Highlight Style, custom highlight colors, and Quick Reference Shelf pull-tab vertical position)</li>
       </ul>
       <p>These preferences remain exclusively in your local Chrome profile and are never transmitted to any developer or third-party server.</p>
 
       <h2>3. Chrome Permissions Explained</h2>
       <ul>
-        <li><code>storage</code>: Saves your local preferences, global ON / OFF state, site activation mode, and paused/approved site lists on your device.</li>
+        <li><code>storage</code>: Saves your local preferences, global ON / OFF state, selected fee schedule state, site activation mode, and paused/approved site lists on your device.</li>
         <li><code>activeTab</code>: Allows the toolbar popup to inspect the current tab's hostname locally when you click the icon so you can toggle <em>Disable/Enable on this site</em> or open the Quick Reference Shelf.</li>
+        <li><code>contextMenus</code>: Adds a right-click <em>"Decode DME code"</em> menu option for highlighted text so you can decode billing codes directly inside Chrome's built-in PDF Viewer (EOBs, CMS LCD PDFs, clinical notes) or on any webpage, strictly locally.</li>
         <li><strong>Webpage Content Script Access (<code>http://*/*</code>, <code>https://*/*</code>):</strong> Enables automatic offline code highlighting and hover/selection decoding immediately across any billing portal, EHR, email, or web page out of the box. You can disable the entire extension globally in 1 click, pause any specific website in 1 click, or switch to <em>Approved Only</em> mode in Settings. All text scanning occurs strictly locally in memory and never leaves your browser.</li>
       </ul>
 
